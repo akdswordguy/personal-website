@@ -1,0 +1,22 @@
+<svg width="400" height="240" viewBox="0 0 400 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="240" rx="8" fill="#090A0B"/>
+  <rect x="0.5" y="0.5" width="399" height="239" rx="7.5" stroke="#292D31"/>
+  <!-- Macropad Chassis -->
+  <rect x="80" y="40" width="240" height="160" rx="16" fill="#111315" stroke="#383D43" stroke-width="2"/>
+  <!-- Knurled Rotary Knob -->
+  <circle cx="140" cy="95" r="28" fill="#191C1F" stroke="#C7FF5E" stroke-width="2"/>
+  <circle cx="140" cy="95" r="16" fill="#090A0B" stroke="#292D31"/>
+  <line x1="140" y1="71" x2="140" y2="79" stroke="#C7FF5E" stroke-width="2" stroke-linecap="round"/>
+  <text x="120" y="140" fill="#92969B" font-family="monospace" font-size="9">ENCODER</text>
+  <!-- 4 Mechanical Keycaps -->
+  <rect x="195" y="65" width="45" height="45" rx="6" fill="#191C1F" stroke="#292D31"/>
+  <text x="210" y="92" fill="#F3F2ED" font-family="monospace" font-size="12" font-weight="bold">K1</text>
+  <rect x="250" y="65" width="45" height="45" rx="6" fill="#191C1F" stroke="#292D31"/>
+  <text x="265" y="92" fill="#F3F2ED" font-family="monospace" font-size="12" font-weight="bold">K2</text>
+  <rect x="195" y="120" width="45" height="45" rx="6" fill="#191C1F" stroke="#292D31"/>
+  <text x="210" y="147" fill="#F3F2ED" font-family="monospace" font-size="12" font-weight="bold">K3</text>
+  <rect x="250" y="120" width="45" height="45" rx="6" fill="#191C1F" stroke="#C7FF5E"/>
+  <text x="265" y="147" fill="#C7FF5E" font-family="monospace" font-size="12" font-weight="bold">RUN</text>
+  <!-- Technical Specs Label -->
+  <text x="80" y="222" fill="#64686D" font-family="monospace" font-size="10">KIRA HARDWARE LAB // CNC 6061 ALUMINUM CHASSIS</text>
+</svg>
