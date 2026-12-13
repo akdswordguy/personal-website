@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/dist/client/components/not-found";
 import { products } from "@/data/products";
 import EmailSignup from "@/components/store/EmailSignup";
+import ZoomableImage from "@/components/store/ZoomableImage";
 import {
   ArrowLeft,
   Box,
@@ -12,6 +13,8 @@ import {
   CheckCircle2,
   Download,
   ExternalLink,
+  AlertTriangle,
+  Image as ImageIcon,
 } from "lucide-react";
 
 export function generateStaticParams() {
@@ -53,8 +56,7 @@ export default async function ProductDetailPage({
           {/* Visual: real preview image if present, else abstract graphic */}
           <div className="md:col-span-5 rounded-2xl border border-[#292D31] bg-[#111315] overflow-hidden flex flex-col items-center justify-center min-h-[340px] relative">
             {product.images && product.images.length > 0 ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
+              <ZoomableImage
                 src={product.images[0]}
                 alt={`${product.name} preview`}
                 className="w-full h-full object-cover"
@@ -171,6 +173,15 @@ export default async function ProductDetailPage({
                     Free to use. On first launch the app downloads its model once (~1.5&nbsp;GB), then works offline.
                   </span>
                 </div>
+                <div className="p-3 rounded-lg bg-[#1a1710] border border-[#C7FF5E]/25 text-[11px] font-mono-tech text-[#b9bcc0] flex items-start gap-2">
+                  <AlertTriangle className="w-4 h-4 text-[#C7FF5E] shrink-0 mt-0.5" />
+                  <span>
+                    Heads up: the app isn&apos;t code-signed yet, so Windows SmartScreen may show
+                    &ldquo;Windows protected your PC&rdquo; or warn of an unknown publisher. It&apos;s safe —
+                    click <span className="text-[#F3F2ED]">More info → Run anyway</span>. The full source and
+                    model are open if you want to check them first.
+                  </span>
+                </div>
               </div>
             ) : (
               <div className="p-3 rounded-lg bg-[#090A0B] border border-[#292D31] text-[11px] font-mono-tech text-[#64686D] flex items-center gap-2">
@@ -186,15 +197,23 @@ export default async function ProductDetailPage({
         {/* Extra preview images, if any beyond the first */}
         {product.images && product.images.length > 1 && (
           <section className="mb-16">
+            <h2 className="text-xl font-bold text-[#F3F2ED] mb-4 flex items-center gap-2">
+              <ImageIcon className="w-4 h-4 text-[#C7FF5E]" />
+              <span>Screenshots</span>
+              <span className="text-[11px] font-mono-tech text-[#64686D] font-normal">— click to enlarge</span>
+            </h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {product.images.slice(1).map((src) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <div
                   key={src}
-                  src={src}
-                  alt={`${product.name} screenshot`}
-                  className="w-full rounded-xl border border-[#292D31] bg-[#111315]"
-                />
+                  className="rounded-xl border border-[#292D31] bg-[#111315] overflow-hidden"
+                >
+                  <ZoomableImage
+                    src={src}
+                    alt={`${product.name} screenshot`}
+                    className="w-full h-auto"
+                  />
+                </div>
               ))}
             </div>
           </section>
