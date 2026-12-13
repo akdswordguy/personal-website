@@ -7,11 +7,11 @@ import {
   ArrowLeft,
   Box,
   Clock,
-  Sparkles,
   ShieldCheck,
   Cpu,
-  Layers,
   CheckCircle2,
+  Download,
+  ExternalLink,
 } from "lucide-react";
 
 export function generateStaticParams() {
@@ -32,6 +32,10 @@ export default async function ProductDetailPage({
     notFound();
   }
 
+  const isAvailable = product.status === "available";
+  const priceLabel =
+    product.price === 0 ? "Free" : product.price === null ? "—" : `${product.currency} ${product.price}`;
+
   return (
     <div className="pt-32 pb-24 min-h-screen bg-[#090A0B]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,20 +50,31 @@ export default async function ProductDetailPage({
 
         {/* Product Showcase Header */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start border-b border-[#292D31] pb-12 mb-12">
-          {/* Abstract Hardware/Software Graphic Illustration */}
-          <div className="md:col-span-5 rounded-2xl border border-[#292D31] bg-[#111315] p-8 flex flex-col items-center justify-center min-h-[340px] relative overflow-hidden">
-            <div className="absolute inset-0 tech-grid opacity-25" />
-            <div className="relative w-24 h-24 rounded-2xl border-2 border-[#C7FF5E]/40 bg-[#090A0B] flex items-center justify-center shadow-2xl">
-              <Box className="w-12 h-12 text-[#C7FF5E]" />
-            </div>
-            <div className="mt-6 text-center z-10">
-              <span className="text-xs font-mono-tech text-[#F3F2ED] font-semibold block">
-                {product.name}
-              </span>
-              <span className="text-[10px] font-mono-tech text-[#64686D]">
-                STUDIO PROTOTYPE // {product.slug.toUpperCase()}
-              </span>
-            </div>
+          {/* Visual: real preview image if present, else abstract graphic */}
+          <div className="md:col-span-5 rounded-2xl border border-[#292D31] bg-[#111315] overflow-hidden flex flex-col items-center justify-center min-h-[340px] relative">
+            {product.images && product.images.length > 0 ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={product.images[0]}
+                alt={`${product.name} preview`}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="p-8 flex flex-col items-center justify-center w-full h-full relative">
+                <div className="absolute inset-0 tech-grid opacity-25" />
+                <div className="relative w-24 h-24 rounded-2xl border-2 border-[#C7FF5E]/40 bg-[#090A0B] flex items-center justify-center shadow-2xl">
+                  <Box className="w-12 h-12 text-[#C7FF5E]" />
+                </div>
+                <div className="mt-6 text-center z-10">
+                  <span className="text-xs font-mono-tech text-[#F3F2ED] font-semibold block">
+                    {product.name}
+                  </span>
+                  <span className="text-[10px] font-mono-tech text-[#64686D]">
+                    {product.slug.toUpperCase()}
+                  </span>
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Product Details & Status */}
@@ -73,6 +88,9 @@ export default async function ProductDetailPage({
                   {product.edition}
                 </span>
               )}
+              <span className="ml-auto text-sm font-mono-tech text-[#C7FF5E] font-bold">
+                {priceLabel}
+              </span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold text-[#F3F2ED] tracking-tight">
@@ -83,32 +101,104 @@ export default async function ProductDetailPage({
               {product.description}
             </p>
 
+            {/* Status block */}
             <div className="p-4 rounded-xl bg-[#111315] border border-[#292D31] space-y-2 text-xs font-mono-tech">
               <div className="flex justify-between items-center">
                 <span className="text-[#64686D]">Status:</span>
-                <span className="text-[#C7FF5E] font-semibold flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>In Development ({product.availability})</span>
-                </span>
+                {isAvailable ? (
+                  <span className="text-[#C7FF5E] font-semibold flex items-center gap-1.5">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    <span>Available Now</span>
+                  </span>
+                ) : (
+                  <span className="text-[#C7FF5E] font-semibold flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5" />
+                    <span>In Development ({product.availability})</span>
+                  </span>
+                )}
               </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#64686D]">Launch Phase:</span>
-                <span className="text-[#F3F2ED]">{product.launchPhase}</span>
-              </div>
-              <div className="flex justify-between items-center">
-                <span className="text-[#64686D]">Release Target:</span>
-                <span className="text-[#F3F2ED]">{product.releaseYear}</span>
-              </div>
+              {product.platform && (
+                <div className="flex justify-between items-center">
+                  <span className="text-[#64686D]">Platform:</span>
+                  <span className="text-[#F3F2ED]">{product.platform}</span>
+                </div>
+              )}
+              {product.version && (
+                <div className="flex justify-between items-center">
+                  <span className="text-[#64686D]">Version:</span>
+                  <span className="text-[#F3F2ED]">v{product.version}</span>
+                </div>
+              )}
+              {product.license && (
+                <div className="flex justify-between items-center gap-4">
+                  <span className="text-[#64686D] shrink-0">License:</span>
+                  <span className="text-[#F3F2ED] text-right">{product.license}</span>
+                </div>
+              )}
             </div>
 
-            <div className="p-3 rounded-lg bg-[#090A0B] border border-[#292D31] text-[11px] font-mono-tech text-[#64686D] flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#C7FF5E] shrink-0" />
-              <span>
-                Honest commerce policy: Checkout is disabled until units are manufactured & code is packaged.
-              </span>
-            </div>
+            {/* Actions */}
+            {isAvailable ? (
+              <div className="space-y-3">
+                {product.downloadUrl && (
+                  <a
+                    href={product.downloadUrl}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-sm bg-[#C7FF5E] hover:bg-[#d6ff80] text-[#090A0B] text-sm font-mono-tech font-bold uppercase tracking-wider transition-colors"
+                  >
+                    <Download className="w-4 h-4" />
+                    <span>Download for Windows</span>
+                  </a>
+                )}
+                {product.links && product.links.length > 0 && (
+                  <div className="flex flex-wrap gap-2">
+                    {product.links.map((l) => (
+                      <a
+                        key={l.url}
+                        href={l.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[#191C1F] hover:bg-[#111315] text-[#F3F2ED] hover:text-[#C7FF5E] text-xs font-mono-tech border border-[#292D31] hover:border-[#C7FF5E] transition-all"
+                      >
+                        <ExternalLink className="w-3.5 h-3.5" />
+                        <span>{l.label}</span>
+                      </a>
+                    ))}
+                  </div>
+                )}
+                <div className="p-3 rounded-lg bg-[#090A0B] border border-[#292D31] text-[11px] font-mono-tech text-[#64686D] flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#C7FF5E] shrink-0" />
+                  <span>
+                    Free to use. On first launch the app downloads its model once (~1.5&nbsp;GB), then works offline.
+                  </span>
+                </div>
+              </div>
+            ) : (
+              <div className="p-3 rounded-lg bg-[#090A0B] border border-[#292D31] text-[11px] font-mono-tech text-[#64686D] flex items-center gap-2">
+                <ShieldCheck className="w-4 h-4 text-[#C7FF5E] shrink-0" />
+                <span>
+                  Honest commerce policy: Checkout is disabled until units are manufactured &amp; code is packaged.
+                </span>
+              </div>
+            )}
           </div>
         </div>
+
+        {/* Extra preview images, if any beyond the first */}
+        {product.images && product.images.length > 1 && (
+          <section className="mb-16">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {product.images.slice(1).map((src) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={src}
+                  src={src}
+                  alt={`${product.name} screenshot`}
+                  className="w-full rounded-xl border border-[#292D31] bg-[#111315]"
+                />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Specifications Table */}
         <section className="mb-16">
@@ -140,10 +230,12 @@ export default async function ProductDetailPage({
           </div>
         </section>
 
-        {/* Waitlist for this specific item */}
-        <div className="mb-16">
-          <EmailSignup />
-        </div>
+        {/* Waitlist only for upcoming items */}
+        {!isAvailable && (
+          <div className="mb-16">
+            <EmailSignup />
+          </div>
+        )}
 
         {/* Return Button */}
         <div className="text-center">

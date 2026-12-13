@@ -1,5 +1,10 @@
 export type ProductStatus = "coming-soon" | "available" | "sold-out" | "archived";
 
+export interface ProductLink {
+  label: string;
+  url: string;
+}
+
 export interface Product {
   id: string;
   slug: string;
@@ -8,13 +13,18 @@ export interface Product {
   shortDescription: string;
   description: string;
   category: "Software" | "Hardware & Tools" | "Digital Goods" | "Studio Goods";
-  price: number | null; // null for unpriced upcoming drops to avoid fake prices
+  price: number | null; // 0 = free, null = unpriced upcoming drop (no fake prices)
   currency: string;
   images: string[];
   status: ProductStatus;
   featured: boolean;
   availability: string;
   externalUrl?: string | null;
+  downloadUrl?: string | null; // direct download for an available release
+  links?: ProductLink[]; // source, model, docs, etc.
+  platform?: string;
+  license?: string;
+  version?: string;
   specs: { label: string; value: string }[];
   launchPhase: string;
   releaseYear: string;
@@ -22,78 +32,40 @@ export interface Product {
 
 export const products: Product[] = [
   {
-    id: "kira-spec-01",
-    slug: "kira-terminal-kit",
-    name: "KIRA Command Console & Workspace Palette",
-    edition: "Studio Drop 01",
-    shortDescription: "A precision keyboard-driven developer dashboard and command palette designed for high-focus deep work.",
+    id: "kira-ocr-01",
+    slug: "intelligent-ocr",
+    name: "Intelligent OCR",
+    edition: "Release v1.0",
+    shortDescription:
+      "A handwriting-to-text desktop app: read a scanned page or photo, correct it in an editable draft, and export a searchable PDF or Word file.",
     description:
-      "Engineered for software developers who prefer tactile keyboard shortcuts over bloated dashboards. KIRA Command Console unifies system monitors, local git trees, background tasks, and scratchpad telemetry in an ultra-minimal high-contrast dark aesthetic.",
+      "Intelligent OCR turns handwritten pages into editable text, running entirely on your own machine. Open an image or PDF, let it detect the lines (or adjust the boxes yourself), then review a draft that highlights only the words it is unsure of. Fix anything by hand and export a searchable PDF or a Word document. The recogniser is a fine-tuned TrOCR model that runs offline on the CPU after a one-time download. Free to use for study and research, with the full source and the trained model openly published.",
     category: "Software",
-    price: null, // Honest null: upcoming product, no fake prices
+    price: 0, // free
     currency: "USD",
-    images: ["/store/kira-console.svg"],
-    status: "coming-soon",
+    images: ["/store/ocr-hero.png"],
+    status: "available",
     featured: true,
-    availability: "Prototype Stage · Q3 2026",
-    externalUrl: null,
-    specs: [
-      { label: "Architecture", value: "Tauri + Rust Backend / React Frontend" },
-      { label: "Memory Footprint", value: "< 35MB RAM Idle" },
-      { label: "Integrations", value: "Git, Local Shell, Process Watcher" },
-      { label: "License", value: "Community Core + Pro Extensions" },
+    availability: "Windows 10 / 11 · 64-bit",
+    downloadUrl:
+      "https://github.com/akdswordguy/Intelligent-OCR/releases/download/v1.0/IntelligentOCR-v1.0-Windows.zip",
+    links: [
+      { label: "Source on GitHub", url: "https://github.com/akdswordguy/Intelligent-OCR" },
+      { label: "Model on Hugging Face", url: "https://huggingface.co/akdswordguy/intelligent-ocr-v5" },
     ],
-    launchPhase: "Hardware & Software Co-Design",
-    releaseYear: "2026",
-  },
-  {
-    id: "kira-spec-02",
-    slug: "kira-desk-macro-pad",
-    name: "KIRA Tactile Rotary Macro Unit",
-    edition: "Hardware Lab 01",
-    shortDescription: "A minimalist 4-key mechanical macropad with a precision knurled aluminum encoder for developer workflows.",
-    description:
-      "A boutique hardware project exploring industrial design and firmware programming. Features hot-swappable mechanical switches, custom QMK/VIAL firmware, and anodized aluminum enclosure for immediate audio scrubbing, git commit shortcuts, and IDE context switching.",
-    category: "Hardware & Tools",
-    price: null,
-    currency: "USD",
-    images: ["/store/kira-macropad.svg"],
-    status: "coming-soon",
-    featured: true,
-    availability: "Design Validation Phase",
-    externalUrl: null,
+    externalUrl: "https://github.com/akdswordguy/Intelligent-OCR",
+    platform: "Windows 10 / 11 (64-bit)",
+    license: "Free for personal, study & research use (non-commercial)",
+    version: "1.0",
     specs: [
-      { label: "Enclosure", value: "CNC Milled Anodized 6061 Aluminum" },
-      { label: "Firmware", value: "QMK / VIAL Compatible" },
-      { label: "Connectivity", value: "USB-C High-Speed Detachable" },
-      { label: "Switches", value: "Hot-Swap Kailh Sockets" },
+      { label: "Platform", value: "Windows 10 / 11 · 64-bit" },
+      { label: "Recogniser", value: "Fine-tuned TrOCR · runs offline on CPU" },
+      { label: "Accuracy (IAM test)", value: "3.37% CER / 9.27% WER" },
+      { label: "Exports", value: "Searchable PDF + Word (.docx)" },
+      { label: "First run", value: "Downloads the model once (~1.5 GB), then offline" },
+      { label: "License", value: "Free · non-commercial research use" },
     ],
-    launchPhase: "CAD & PCB Prototyping",
-    releaseYear: "2026",
-  },
-  {
-    id: "kira-spec-03",
-    slug: "kira-micro-saas-starter",
-    name: "KIRA Full-Stack Systems Starter Kit",
-    edition: "Developer Release",
-    shortDescription: "An opinionated, production-grade template for building high-concurrency Python & Next.js applications.",
-    description:
-      "Distilling hundreds of hours of system development into a hardened template. Includes verified JWT/OAuth authentication, Celery/Redis queue templates, rate-limiting middlewares, and Stripe/Razorpay webhook scaffolding ready for production.",
-    category: "Digital Goods",
-    price: null,
-    currency: "USD",
-    images: ["/store/kira-starter.svg"],
-    status: "coming-soon",
-    featured: false,
-    availability: "Private Testing Cohort",
-    externalUrl: null,
-    specs: [
-      { label: "Stack", value: "Next.js 16, Python / FastAPI, PostgreSQL" },
-      { label: "Auth", value: "Session & Token Auth with RBAC" },
-      { label: "Testing", value: "Pytest & Playwright Suite Included" },
-      { label: "Deployment", value: "Docker Compose & Vercel Blueprints" },
-    ],
-    launchPhase: "Documentation & Boilerplate Polish",
+    launchPhase: "Released",
     releaseYear: "2026",
   },
 ];
