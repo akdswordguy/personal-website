@@ -43,7 +43,7 @@ export const products: Product[] = [
     category: "Software",
     price: 0, // free
     currency: "USD",
-    images: ["/store/ocr-hero.png", "/store/ocr-review.png", "/store/ocr-start.png"],
+    images: ["/store/ocr-start.png", "/store/ocr-review.png", "/store/ocr-hero.png"],
     status: "available",
     featured: true,
     availability: "Windows 10 / 11 · 64-bit",
