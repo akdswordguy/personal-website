@@ -54,12 +54,12 @@ export default async function ProductDetailPage({
         {/* Product Showcase Header */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start border-b border-[#292D31] pb-12 mb-12">
           {/* Visual: real preview image if present, else abstract graphic */}
-          <div className="md:col-span-5 rounded-2xl border border-[#292D31] bg-[#111315] overflow-hidden flex flex-col items-center justify-center min-h-[340px] relative">
+          <div className="md:col-span-5 rounded-2xl border border-[#292D31] bg-[#090A0B] overflow-hidden flex flex-col items-center justify-center min-h-[340px] relative">
             {product.images && product.images.length > 0 ? (
               <ZoomableImage
                 src={product.images[0]}
                 alt={`${product.name} preview`}
-                className="w-full h-full object-cover"
+                className="w-full h-auto object-contain"
               />
             ) : (
               <div className="p-8 flex flex-col items-center justify-center w-full h-full relative">
