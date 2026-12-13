@@ -5,7 +5,7 @@ export const siteConfig = {
   title: "Aditya Kiran — Systems, Backend & Full-Stack Engineer",
   description:
     "Personal digital studio and engineering portfolio of D. Aditya Kiran. Building robust backend systems, cybersecurity infrastructure, full-stack products, and KIRA brand experiments.",
-  url: "https://kiraocr.vercel.app",
+  url: "https://kiraprods.vercel.app",
   ogImage: "/og-image.png",
   location: "Kerala, India",
   status: "Available for high-impact roles & product builds",
