@@ -35,7 +35,7 @@ export const products: Product[] = [
     id: "kira-ocr-01",
     slug: "intelligent-ocr",
     name: "KIRA.OCR",
-    edition: "Release v1.0",
+    edition: "Release v1.1",
     shortDescription:
       "A handwriting-to-text desktop app: read a scanned page or photo, correct it in an editable draft, and export a searchable PDF or Word file.",
     description:
@@ -48,7 +48,7 @@ export const products: Product[] = [
     featured: true,
     availability: "Windows 10 / 11 · 64-bit",
     downloadUrl:
-      "https://github.com/akdswordguy/Intelligent-OCR/releases/download/v1.0/IntelligentOCR-v1.0-Windows.zip",
+      "https://github.com/akdswordguy/Intelligent-OCR/releases/download/v1.1/KiraOCR-v1.1-Windows.zip",
     links: [
       { label: "Source on GitHub", url: "https://github.com/akdswordguy/Intelligent-OCR" },
       { label: "Model on Hugging Face", url: "https://huggingface.co/akdswordguy/intelligent-ocr-v5" },
@@ -56,7 +56,7 @@ export const products: Product[] = [
     externalUrl: "https://github.com/akdswordguy/Intelligent-OCR",
     platform: "Windows 10 / 11 (64-bit)",
     license: "Free for personal, study & research use (non-commercial)",
-    version: "1.0",
+    version: "1.1",
     specs: [
       { label: "Platform", value: "Windows 10 / 11 · 64-bit" },
       { label: "Recogniser", value: "Fine-tuned TrOCR · runs offline on CPU" },
