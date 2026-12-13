@@ -34,12 +34,12 @@ export const products: Product[] = [
   {
     id: "kira-ocr-01",
     slug: "intelligent-ocr",
-    name: "Intelligent OCR",
+    name: "KIRA.OCR",
     edition: "Release v1.0",
     shortDescription:
       "A handwriting-to-text desktop app: read a scanned page or photo, correct it in an editable draft, and export a searchable PDF or Word file.",
     description:
-      "Intelligent OCR turns handwritten pages into editable text, running entirely on your own machine. Open an image or PDF, let it detect the lines (or adjust the boxes yourself), then review a draft that highlights only the words it is unsure of. Fix anything by hand and export a searchable PDF or a Word document. The recogniser is a fine-tuned TrOCR model that runs offline on the CPU after a one-time download. Free to use for study and research, with the full source and the trained model openly published.",
+      "KIRA.OCR turns handwritten pages into editable text, running entirely on your own machine. Open an image or PDF, let it detect the lines (or adjust the boxes yourself), then review a draft that highlights only the words it is unsure of. Fix anything by hand and export a searchable PDF or a Word document. The recogniser is a fine-tuned TrOCR model that runs offline on the CPU after a one-time download. Free to use for study and research, with the full source and the trained model openly published.",
     category: "Software",
     price: 0, // free
     currency: "USD",
